@@ -1,0 +1,14 @@
+version: "3.8"
+
+services:
+  chroma:
+    image: chroma-core/chroma:1.0.0
+    container_name: chroma
+    ports:
+      - "8000:8000"
+    environment:
+      IS_PERSISTENT: "TRUE"
+      ANONYMIZED_TELEMETRY: "TRUE"   # optional
+    volumes:
+      - ./chroma_data:/chroma/chroma  # persists DB files in ./chroma_data
+    restart: unless-stopped
